@@ -1,0 +1,13 @@
+# For directory-based Azure Functions deployments. CI uses an explicit ZIP allowlist.
+.git/
+.github/
+.gitignore
+.gitmodules
+.vscode/
+.idea/
+test/
+scripts/
+data/wcag/
+local.settings.json
+*.log
+*.zip
