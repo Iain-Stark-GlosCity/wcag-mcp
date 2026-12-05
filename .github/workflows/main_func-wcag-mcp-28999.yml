@@ -34,6 +34,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
           npm prune --omit=dev
           if ($LASTEXITCODE -ne 0) { throw 'Production dependency pruning failed' }
+          node --input-type=module -e "await import('./src/services/ariaValidator.js')"
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime module import failed after dependency pruning' }
 
       - name: Create runtime-only ZIP package
         shell: pwsh
